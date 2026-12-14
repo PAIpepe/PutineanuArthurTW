@@ -20,9 +20,8 @@ export default function App() {
   useEffect(() => {
     async function incarca() {
       try {
-        const rezultat = await getDestinatii(pagina)
-        setDestinatii(rezultat.data) // lista e acum în rezultat.data
-        setTotalPagini(rezultat.pages) // numărul total e în rezultat.pages
+        const date = await getDestinatii()
+        setDestinatii(date)
       } catch (error) {
         setEroare(error.message)
       } finally {
